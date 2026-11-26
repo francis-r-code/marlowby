@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Marlowby | Settings",
-  description: "Adjust settings on our website to make your viewing experience more enjoyable.",
+  title: "Marlowby | What's Inside",
+  description: "Learn about what is included with our different subscriptions.",
   openGraph: {
-    title: "Marlowby | Settings",
-    description: "Adjust settings on our website to make your viewing experience more enjoyable.",
+    title: "Marlowby | What's Inside",
+    description: "Learn about what is included with our different subscriptions.",
   },
 };
-export default function Settings() {
+
+export default function WhatsIncluded() {
   const profileItems = [
-    { id: 2, title: "Setting 2", text: "Setting 2" },
-    { id: 3, title: "Setting 3", text: "Setting 3" },
-    { id: 4, title: "Setting 4", text: "Setting 4" },
+    { id: 2, title: "Whats Inside 2", text: "Whats Included 2" },
+    { id: 3, title: "Whats Inside 3", text: "Whats Included 3" },
+    { id: 4, title: "Whats Inside 4", text: "Whats Included 4" },
   ];
   return (
     <div className="animate-fade-in mx-auto my-0 max-w-300 p-[2vh]">
       <div className="mb-[4vh] text-center [&_h1]:mt-0 [&_h1]:text-[2rem] [&_p]:text-[1.2rem] [&_p]:leading-relaxed [&_p]:text-[#555]">
-        <h1>Setting 1</h1>
-        <p>Setting 1 Text</p>
+        <h1>Whats Inside</h1>
+        <p>Whats Inside Text</p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[2vh]">
         {profileItems.map((item) => (

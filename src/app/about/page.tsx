@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WhatsIncluded() {
+export default function AboutUs() {
   return (
     <div className="animate-fade-in mx-auto my-0 max-w-300 p-[2vh]">
       <div className="mb-[4vh] text-center [&_h1]:mt-0 [&_h1]:text-[2rem] [&_p]:text-[1.2rem] [&_p]:leading-relaxed [&_p]:text-[#555]">
