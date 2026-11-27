@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 @theme {
+  --color-paper: #f8f5f0;
+  --color-ink: #1c1b19;
+  --color-terracotta: #a64f3c;
+  --color-terracotta-dark: #843d2d;
+  --color-copy-muted: #5f584f;
+  --color-rule: #ded6cc;
+  --color-card: #fffdf9;
+  --color-wash: #efe8de;
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-fade-out: fade-out 0.5s ease forwards;
 
@@ -17,7 +25,7 @@
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid #ffbd70;
+  outline: 2px solid #843d2d;
   outline-offset: 3px;
 }
 

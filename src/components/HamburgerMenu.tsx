@@ -24,40 +24,40 @@ export default function HamburgerMenu() {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         onClick={() => setIsOpen((open) => !open)}
-        className="flex size-12 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#0d1a2a] shadow-lg shadow-black/30 transition hover:border-[#f5a13b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffbd70]"
+        className="flex size-12 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-rule bg-card text-ink shadow-lg transition hover:border-terracotta"
       >
         <span
           aria-hidden="true"
-          className={`h-0.5 w-6 rounded-full bg-white transition-transform ${isOpen ? "translate-y-2 rotate-45" : ""}`}
+          className={`h-0.5 w-6 rounded-full bg-ink transition-transform ${isOpen ? "translate-y-2 rotate-45" : ""}`}
         />
         <span
           aria-hidden="true"
-          className={`h-0.5 w-6 rounded-full bg-white transition-opacity ${isOpen ? "opacity-0" : ""}`}
+          className={`h-0.5 w-6 rounded-full bg-ink transition-opacity ${isOpen ? "opacity-0" : ""}`}
         />
         <span
           aria-hidden="true"
-          className={`h-0.5 w-6 rounded-full bg-white transition-transform ${isOpen ? "-translate-y-2 -rotate-45" : ""}`}
+          className={`h-0.5 w-6 rounded-full bg-ink transition-transform ${isOpen ? "-translate-y-2 -rotate-45" : ""}`}
         />
       </button>
 
       <ul
         id="mobile-navigation"
         hidden={!isOpen}
-        className="absolute left-0 top-[calc(100%+0.75rem)] m-0 w-72 list-none rounded-2xl border border-white/10 bg-[#0d1a2a] p-2 shadow-xl shadow-black/40"
+        className="absolute left-0 top-[calc(100%+0.75rem)] m-0 w-72 list-none rounded-2xl border border-rule bg-card p-2 shadow-xl"
       >
-        <li className="border-b border-white/10 px-3 py-3">
-          <span className="block font-bold tracking-tight text-white">Marlowby</span>
-          <span className="mt-1 block text-xs text-[#aebaca]">Explore. Support. Discover.</span>
+        <li className="flex items-center gap-3 border-b border-rule px-3 py-3">
+          <span aria-hidden="true" className="flex size-9 items-center justify-center rounded border border-dashed border-terracotta text-[9px] font-bold uppercase tracking-wider text-terracotta">Logo</span>
+          <span className="font-bold text-ink">Marlowby</span>
         </li>
         {menuItems.map(({ href, label }) => (
           <li key={href}>
             <Link
               href={href}
               onClick={() => setIsOpen(false)}
-              className={`block rounded-lg px-3 py-3 text-sm font-medium no-underline transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#ffbd70] ${
+              className={`block rounded-lg px-3 py-3 text-sm font-medium no-underline transition ${
                 href === "/subscribe"
-                  ? "mt-1 bg-[#f5a13b] font-bold text-[#1b1a17] hover:bg-[#ffc078]"
-                  : "text-[#d7e0eb] hover:bg-white/10 hover:text-white"
+                  ? "mt-1 bg-terracotta font-bold text-white hover:bg-terracotta-dark"
+                  : "text-copy-muted hover:bg-wash hover:text-ink"
               }`}
             >
               {label}

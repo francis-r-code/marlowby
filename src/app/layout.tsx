@@ -29,7 +29,7 @@ const atkinson = localFont({
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={atkinson.className}>
-      <body className="m-0 flex flex-col bg-[#081321] md:m-[1.252vh]">
+      <body className="m-0 flex flex-col bg-paper text-ink [&_h1]:font-serif [&_h2]:font-serif [&_h3]:font-serif">
         <HamburgerMenu />
         <Navbar />
         <main>{children}</main>
