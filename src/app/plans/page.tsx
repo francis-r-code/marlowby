@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PlanCheckoutButton from "@/components/PlanCheckoutButton";
 
 export const metadata: Metadata = {
-  title: "Marlowby | Sample Plans",
+  title: "Marlowby | Plans",
   description:
-    "Compare Marlowby's sample Explorer, Adventurer, and Traveler plans. Demo pricing only.",
+    "Compare Marlowby's Explorer, Adventurer, and Traveler plans and choose your next city discovery.",
   openGraph: {
-    title: "Marlowby | Sample Plans",
+    title: "Marlowby | Plans",
     description:
-      "Compare Marlowby's sample Explorer, Adventurer, and Traveler plans. Demo pricing only.",
+      "Compare Marlowby's Explorer, Adventurer, and Traveler plans and choose your next city discovery.",
   },
 };
 
@@ -36,19 +36,19 @@ const plans = [
 
 export default function Plans() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <header className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Sample plans for curious explorers.
+            Find your next way to explore.
           </h1>
           <p className="mt-5 text-base leading-7 text-copy-muted sm:text-lg">
-            Compare three ways a Marlowby membership could work. These are
-            illustrative options for the demo site, not offers for sale.
+            Choose the monthly plan that fits your curiosity. Each box brings
+            together local finds, flavors, and stories from a featured city.
           </p>
         </header>
 
-        <section aria-label="Sample subscription plans" className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
+        <section aria-label="Subscription plans" className="mt-10 grid items-stretch gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
             <article
               key={plan.name}
@@ -74,29 +74,14 @@ export default function Plans() {
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
-              <Link
-                href="/subscribe"
-                aria-label={`Learn about the ${plan.name} demo option`}
-                className={`mt-7 block rounded-lg px-4 py-3 text-center text-sm font-bold transition ${
-                  plan.featured
-                    ? "bg-terracotta text-white hover:bg-terracotta-dark"
-                    : "border border-rule text-ink hover:border-terracotta hover:bg-wash"
-                }`}
-              >
-                Preview this option
-              </Link>
+              <PlanCheckoutButton plan={plan.name} price={plan.price} />
             </article>
           ))}
         </section>
 
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-copy-muted">
-          Demo only: choosing an option will not create an account, start a
-          subscription, or collect payment.
-        </p>
-
         <section className="mt-16 grid gap-6 rounded-xl border border-rule bg-card p-6 sm:grid-cols-3 sm:p-8">
           {[
-            ["Local finds", "Discover sample goods inspired by the city."],
+            ["Local finds", "Discover goods inspired by the city."],
             ["A city guide", "Get ideas for flavors, places, and stories."],
             ["A new perspective", "See what makes each destination distinct."],
           ].map(([title, text]) => (

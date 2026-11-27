@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Marlowby | About",
   description:
-    "Learn about Marlowby's demo concept: celebrating local makers and the character of each city.",
+    "Learn how Marlowby celebrates local makers and the character of every city.",
   openGraph: {
     title: "Marlowby | About",
     description:
-      "Learn about Marlowby's demo concept: celebrating local makers and the character of each city.",
+      "Learn how Marlowby celebrates local makers and the character of every city.",
   },
 };
 
@@ -23,13 +24,13 @@ const values = [
   },
   {
     title: "Thoughtfully shared",
-    text: "Pair sample goods with stories and guides that help each discovery feel meaningful.",
+    text: "Pair local finds with stories and guides that make each discovery meaningful.",
   },
 ];
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <section className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr]">
           <div className="max-w-2xl">
@@ -37,21 +38,18 @@ export default function About() {
               Every city has a story worth bringing closer.
             </h1>
             <p className="mt-5 text-base leading-7 text-copy-muted sm:text-lg">
-              Marlowby is a website design concept for a city-inspired
-              subscription box. The idea is simple: introduce people to local
-              makers, regional flavors, and cultural stories through a curated
-              experience at home.
+              Marlowby brings local makers, regional flavors, and cultural
+              stories together in a city-inspired subscription box.
             </p>
           </div>
-          <div
-            role="img"
-            aria-label="Marlowby city discovery illustration placeholder"
-            className="flex min-h-64 items-end rounded-xl border border-rule bg-[#c4c0b3] p-5"
-          >
-            <span className="rounded border border-dashed border-ink/40 bg-paper px-3 py-2 text-xs font-semibold uppercase tracking-widest text-ink">
-              City discovery image placeholder
-            </span>
-          </div>
+          <Image
+            src="/Media/paris.webp"
+            alt="Paris cityscape"
+            width={6000}
+            height={4000}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="h-64 w-full rounded-xl object-cover"
+          />
         </section>
 
         <section className="py-16">
@@ -74,12 +72,11 @@ export default function About() {
         </section>
 
         <section className="rounded-xl border border-rule bg-wash px-6 py-10 sm:px-10">
-          <h2 className="text-2xl font-bold sm:text-3xl">A concept with a community focus</h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">Rooted in the community</h2>
           <p className="mt-3 max-w-3xl leading-7 text-copy-muted">
-            This demo site was created for the BPA Website Design Team event.
-            Its pages illustrate how a clear, accessible website could explain
-            a service, introduce sample city boxes, and invite visitors to
-            explore. Marlowby is not currently taking subscriptions or orders.
+            Every Marlowby box celebrates local businesses, regional flavors,
+            and the people behind each city’s character. Choose a destination
+            and discover a new side of the places you love.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

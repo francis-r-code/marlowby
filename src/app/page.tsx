@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import PlanCheckoutButton from "@/components/PlanCheckoutButton";
+import BoxExplorer from "@/components/BoxExplorer";
 
 export const metadata: Metadata = {
   title: "Marlowby | Explore Your City, One Box at a Time",
   description:
-    "Discover local makers, flavors, and culture through Marlowby's sample city boxes.",
+    "Discover local makers, flavors, and culture through Marlowby's curated city boxes.",
   openGraph: {
     title: "Marlowby | Explore Your City, One Box at a Time",
     description:
-      "Discover local makers, flavors, and culture through Marlowby's sample city boxes.",
+      "Discover local makers, flavors, and culture through Marlowby's curated city boxes.",
   },
 };
 
@@ -42,10 +44,10 @@ const reviews = [
 
 export default function MainPage() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 lg:px-10">
         <section className="grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             <h1 className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Explore your city, <span className="text-terracotta">one box at a time.</span>
             </h1>
@@ -61,26 +63,9 @@ export default function MainPage() {
                 How it works
               </Link>
             </div>
-            <p className="mt-4 text-sm text-copy-muted">A demo concept celebrating local places and people.</p>
           </div>
 
-          <div
-            role="img"
-            aria-label="Marlowby city box illustration placeholder"
-            className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-xl border border-rule bg-wash p-6"
-          >
-            <div className="w-full max-w-sm rounded-lg border border-terracotta-dark/30 bg-[#b56a50] p-5 shadow-lg">
-              <div className="grid grid-cols-2 gap-3">
-                {["Local goods", "City stories"].map((item) => (
-                  <div key={item} className="flex aspect-square items-center justify-center rounded border border-dashed border-white/60 bg-[#f8f5f0] p-2 text-center text-sm font-semibold text-ink">
-                    {item} placeholder
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 rounded bg-[#f8f5f0] px-4 py-3 text-center text-sm font-bold tracking-wide text-ink">Marlowby box illustration</p>
-            </div>
-            <span className="absolute bottom-3 right-4 text-xs font-medium text-copy-muted">Product image placeholder</span>
-          </div>
+          <BoxExplorer />
         </section>
 
         <section aria-label="Marlowby values" className="grid overflow-hidden rounded-xl border-y border-rule sm:grid-cols-3">
@@ -128,7 +113,7 @@ export default function MainPage() {
         </section>
 
         <section id="plans" className="scroll-mt-8 py-10">
-          <header className="mx-auto max-w-2xl text-center"><h2 className="text-3xl font-bold sm:text-4xl">Subscription plans</h2><p className="mt-3 text-sm text-copy-muted">Demo pricing only; nothing here starts a subscription or takes payment.</p></header>
+          <header className="mx-auto max-w-2xl text-center"><h2 className="text-3xl font-bold sm:text-4xl">Subscription plans</h2></header>
           <div className="mt-7 grid gap-4 lg:grid-cols-3">
             {plans.map(([name, price, description, features, featured]) => (
               <article key={name} className={`relative flex flex-col rounded-xl border p-6 ${featured ? "border-terracotta bg-[#f1e7dc]" : "border-rule bg-card"}`}>
@@ -138,9 +123,7 @@ export default function MainPage() {
                 <ul className="mt-6 flex-1 space-y-3 text-sm text-ink">
                   {features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
-                <Link href="/subscribe" className={`mt-7 block rounded-lg px-4 py-3 text-center text-sm font-bold ${featured ? "bg-terracotta text-white hover:bg-terracotta-dark" : "border border-rule text-ink hover:border-terracotta hover:bg-wash"}`}>
-                  Preview {name}
-                </Link>
+                <PlanCheckoutButton plan={name} price={price} />
               </article>
             ))}
           </div>
@@ -177,14 +160,6 @@ export default function MainPage() {
         </section>
       </div>
 
-      <footer className="border-t border-rule bg-card">
-        <div className="mx-auto grid max-w-7xl gap-7 px-5 py-8 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr] lg:px-10">
-          <div><Link href="/" className="text-xl font-bold text-ink">Marlowby</Link><p className="mt-3 max-w-sm text-sm leading-6 text-copy-muted">Explore. Support. Discover. A demo concept for celebrating every city.</p></div>
-          <div><h2 className="text-sm font-bold uppercase tracking-wider">Explore</h2><div className="mt-3 flex flex-col gap-2 text-sm text-copy-muted">{([["How it works", "/how-it-works"], ["Cities", "/cities"], ["What’s inside", "/whats-inside"]] as const).map(([label, href]) => <Link key={href} href={href} className="hover:text-terracotta">{label}</Link>)}</div></div>
-          <div><h2 className="text-sm font-bold uppercase tracking-wider">Marlowby</h2><div className="mt-3 flex flex-col gap-2 text-sm text-copy-muted">{([["Plans", "/plans"], ["About", "/about"], ["Subscribe", "/subscribe"]] as const).map(([label, href]) => <Link key={href} href={href} className="hover:text-terracotta">{label}</Link>)}</div></div>
-        </div>
-        <p className="border-t border-rule px-5 py-4 text-center text-xs text-copy-muted">© 2025 Marlowby. Demo website concept.</p>
-      </footer>
     </div>
   );
 }

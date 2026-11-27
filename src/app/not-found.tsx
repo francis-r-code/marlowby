@@ -15,7 +15,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 max-w-lg leading-7 text-copy-muted">
           We couldn’t find that page. Head back to the Marlowby homepage or
-          browse the sample cities instead.
+          browse our cities instead.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link

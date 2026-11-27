@@ -16,7 +16,7 @@ const steps = [
   {
     number: "01",
     title: "Choose your pace",
-    text: "Explore the sample plans and pick the kind of city discovery that sounds right for you.",
+    text: "Choose a plan that fits how you like to discover new places.",
   },
   {
     number: "02",
@@ -32,7 +32,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10">
         <section
           aria-labelledby="how-it-works-title"
@@ -47,14 +47,14 @@ export default function HowItWorks() {
               <span className="block text-terracotta">one thoughtful box at a time.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-copy-muted sm:text-lg">
-              Marlowby is a demo concept for discovering the local makers,
-              flavors, and culture that give each city its own character.
+              Marlowby brings together the local makers, flavors, and culture
+              that give each city its own character.
             </p>
           </div>
 
           <div
             role="img"
-            aria-label="Illustrated preview of a Marlowby city box"
+            aria-label="Marlowby city box featuring local goods and city stories"
             className="rounded-xl border border-rule bg-wash p-5 sm:p-7"
           >
             <div className="rounded-lg border border-dashed border-rule bg-card p-5 sm:p-7">
@@ -71,7 +71,6 @@ export default function HowItWorks() {
                   </span>
                 ))}
               </div>
-              <p className="mt-5 text-xs text-copy-muted">Illustration placeholder</p>
             </div>
           </div>
         </section>
@@ -101,7 +100,7 @@ export default function HowItWorks() {
         <section className="my-10 rounded-xl border border-rule bg-wash px-6 py-10 text-center sm:px-10">
           <h2 className="text-2xl font-bold sm:text-3xl">Curious about the cities?</h2>
           <p className="mx-auto mt-3 max-w-xl leading-7 text-copy-muted">
-            Browse the featured destinations or see the sample plans behind this demo.
+            Browse the featured destinations and choose a plan to start exploring.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -114,12 +113,9 @@ export default function HowItWorks() {
               href="/plans"
               className="rounded-lg border border-rule px-5 py-3 font-semibold text-ink transition hover:border-terracotta hover:bg-paper"
             >
-              View sample plans
+              View plans
             </Link>
           </div>
-          <p className="mt-4 text-xs text-copy-muted">
-            Demo links only; no subscription or payment is started.
-          </p>
         </section>
       </div>
     </div>

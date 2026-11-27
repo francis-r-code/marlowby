@@ -5,11 +5,11 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Marlowby | What's Inside",
   description:
-    "Explore sample snacks, artisan goods, keepsakes, and city guides a Marlowby box could include.",
+    "Discover the local snacks, artisan goods, keepsakes, and city guides in a Marlowby box.",
   openGraph: {
     title: "Marlowby | What's Inside",
     description:
-      "Explore sample snacks, artisan goods, keepsakes, and city guides a Marlowby box could include.",
+      "Explore the local snacks, artisan goods, keepsakes, and city guides in a Marlowby box.",
   },
 };
 
@@ -42,20 +42,19 @@ const contents = [
 
 export default function WhatsInside() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <header className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            What could be inside?
+            What’s inside
           </h1>
           <p className="mt-5 text-base leading-7 text-copy-muted sm:text-lg">
-            Every Marlowby box is imagined as a small introduction to a place:
-            its independent makers, regional flavors, and stories. Here are a
-            few kinds of discoveries a sample box might hold.
+            Every Marlowby box brings you closer to a city through its
+            independent makers, regional flavors, and local stories.
           </p>
         </header>
 
-        <section aria-label="Sample box contents" className="mt-10 grid gap-5 sm:grid-cols-2">
+        <section aria-label="What’s inside a Marlowby box" className="mt-10 grid gap-5 sm:grid-cols-2">
           {contents.map((item) => (
             <article
               key={item.title}
@@ -80,21 +79,12 @@ export default function WhatsInside() {
           ))}
         </section>
 
-        <aside className="mt-8 rounded-xl border border-rule bg-card p-5 sm:p-6">
-          <h2 className="font-bold">Curated for the city, shown here as a concept</h2>
-          <p className="mt-2 text-sm leading-6 text-copy-muted">
-            These are illustrative categories, not a promise of specific
-            products or a currently available box. The examples can change to
-            reflect each city and its local community.
-          </p>
-        </aside>
-
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/cities"
             className="rounded-lg bg-terracotta px-5 py-3 font-bold text-white transition hover:bg-terracotta-dark"
           >
-            Explore sample cities
+            Explore cities
           </Link>
           <Link
             href="/how-it-works"

@@ -5,11 +5,11 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Marlowby | Featured Cities",
   description:
-    "Browse sample Marlowby city boxes inspired by local makers, flavors, and culture.",
+    "Explore Marlowby city boxes inspired by local makers, flavors, and culture.",
   openGraph: {
     title: "Marlowby | Featured Cities",
     description:
-      "Browse sample Marlowby city boxes inspired by local makers, flavors, and culture.",
+      "Browse Marlowby city boxes inspired by local makers, flavors, and culture.",
   },
 };
 
@@ -17,45 +17,44 @@ const cities = [
   {
     name: "Austin",
     state: "Texas",
-    description: "A sample collection inspired by creative energy and bold local flavors.",
+    description: "A collection inspired by creative energy and bold local flavors.",
     image: "/Media/austin.webp",
   },
   {
     name: "Seattle",
     state: "Washington",
-    description: "A sample collection celebrating independent makers and the Emerald City.",
+    description: "A collection celebrating independent makers and the Emerald City.",
     image: "/Media/seattle.webp",
   },
   {
     name: "New Orleans",
     state: "Louisiana",
-    description: "A sample collection full of music, craft, and unmistakable flavor.",
+    description: "A collection full of music, craft, and unmistakable flavor.",
     image: "/Media/neworleans.webp",
   },
   {
     name: "Chicago",
     state: "Illinois",
-    description: "A sample collection inspired by iconic neighborhood character.",
+    description: "A collection inspired by iconic neighborhood character.",
     image: "/Media/chicago.webp",
   },
 ];
 
 export default function Cities() {
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
         <header className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             A little more local, wherever you begin.
           </h1>
           <p className="mt-5 text-base leading-7 text-copy-muted sm:text-lg">
-            Each sample city box is a window into local makers, flavors, and
-            culture. These concepts show how a Marlowby collection could
-            celebrate the character of a place.
+            Each Marlowby box is a window into local makers, flavors, and
+            culture, celebrating the character of a place.
           </p>
         </header>
 
-        <section aria-label="Featured sample city boxes" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Featured cities" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cities.map((city) => (
             <article
               key={city.name}
@@ -78,9 +77,6 @@ export default function Cities() {
                 <p className="mt-2 min-h-14 text-sm leading-6 text-copy-muted">
                   {city.description}
                 </p>
-                <p className="mt-4 border-t border-rule pt-3 text-xs text-copy-muted">
-                  Sample box concept.
-                </p>
               </div>
             </article>
           ))}
@@ -96,7 +92,7 @@ export default function Cities() {
             href="/whats-inside"
             className="mt-6 inline-flex rounded-lg bg-terracotta px-5 py-3 font-bold text-white transition hover:bg-terracotta-dark"
           >
-            See what could be inside
+            See what’s inside
           </Link>
         </section>
       </div>
