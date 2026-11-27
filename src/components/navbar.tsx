@@ -22,7 +22,7 @@ export default function Navbar() {
           aria-label="Marlowby home"
           className="flex shrink-0 items-center gap-2 text-ink"
         >
-          <Image src="/media/favicon.svg" alt="" width={40} height={40} className="size-10" />
+          <Image src="/Media/favicon.svg" alt="" width={40} height={40} className="size-10" />
           <span className="text-lg font-bold lg:text-xl">Marlowby</span>
         </Link>
 
