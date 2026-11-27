@@ -32,7 +32,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <div className="-mx-[1.252vh] min-h-screen bg-[#081321] text-[#f4f6fb]">
+    <div className="min-h-screen bg-[#081321] text-[#f4f6fb] md:-mx-[1.252vh]">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10">
         <section
           aria-labelledby="how-it-works-title"
