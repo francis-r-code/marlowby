@@ -1,31 +1,18 @@
 {
-  "name": "The Marlowby Website",
+  "name": "Marlowby",
   "short_name": "Marlowby",
   "icons": [
     {
-      "src": "/Media/android-chrome-192x192.webp",
+      "src": "/web-app-manifest-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
-      "src": "/Media/android-chrome-512x512.webp",
+      "src": "/web-app-manifest-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/Media/apple-touch-icon.webp",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "/Media/favicon-32x32.webp",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
-    {
-      "src": "/Media/favicon-16x16.webp",
-      "sizes": "16x16",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "theme_color": "#ffffff",
@@ -33,7 +20,7 @@
   "display": "standalone",
   "start_url": "/",
   "scope": "/",
-  "description": "A website for Marlowby, a new subscrption service. Created for the Business Professionals of America Website Design and Development Team competition.",
+  "description": "A website for Marlowby, a new subscription service. Created for the Business Professionals of America Website Design and Development Team competition.",
   "orientation": "any",
   "lang": "en-US"
 }

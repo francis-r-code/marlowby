@@ -30,6 +30,14 @@ const atkinson = localFont({
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={atkinson.className}>
+      <head>
+        <link rel="icon" type="image/png" href="/Media/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/Media/favicon.svg" />
+        <link rel="shortcut icon" href="/Media/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/Media/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Marlowby" />
+        <link rel="manifest" href="/site.webmanifest" />
+      </head>
       <body className="m-0 flex min-h-screen flex-col bg-paper text-ink">
         <HamburgerMenu />
         <Navbar />

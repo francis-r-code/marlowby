@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Navbar() {
   const navLinks = [
@@ -21,7 +22,7 @@ export default function Navbar() {
           aria-label="Marlowby home"
           className="flex shrink-0 items-center gap-2 text-ink"
         >
-          <span aria-hidden="true" className="flex size-10 items-center justify-center rounded border border-dashed border-terracotta text-[9px] font-bold uppercase tracking-wider text-terracotta">Logo</span>
+          <Image src="/media/favicon.svg" alt="" width={40} height={40} className="size-10" />
           <span className="text-lg font-bold lg:text-xl">Marlowby</span>
         </Link>
 
