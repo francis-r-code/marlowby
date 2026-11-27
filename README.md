@@ -1,4 +1,4 @@
-*(Disclaimer: Marlowby is not a real company. Functions of the website, such as signing up or buying a product, are only visual and does not serve a real purpose or have any actual effects. This is a demonstration website hosted for the sole purpose of judging for the Business Professionals of America Website Design and Development Team competition.)*
+*(Disclaimer: Marlowby is not a real company. Functions of the website, such as signing up or buying a product, are only visual and does not serve a real purpose or have any actual effects. This is a demonstration website hosted for the sole purpose of judging for the Business Professionals of America Website Design and Development Team (365) competition.)*
 
 # Marlowby
 
