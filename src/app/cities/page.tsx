@@ -65,7 +65,7 @@ export default function Cities() {
                   src={city.image}
                   alt={`${city.name} cityscape`}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 2.625rem), (max-width: 1279px) calc(25vw - 2.1875rem), 17.8125rem"
                   className="object-cover"
                 />
               </figure>

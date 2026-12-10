@@ -47,7 +47,7 @@ export default function About() {
             alt="Paris cityscape"
             width={6000}
             height={4000}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), (max-width: 1023px) calc(45vw - 2.7rem), (max-width: 1279px) calc(45vw - 3.15rem), 32.875rem"
             className="h-64 w-full rounded-xl object-cover"
           />
         </section>

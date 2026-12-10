@@ -90,7 +90,7 @@ export default function MainPage() {
                     src={image}
                     alt={`${name} cityscape`}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 639px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 4rem), (max-width: 1279px) calc(25vw - 3.5rem), 16.5rem"
                     className="object-cover"
                   />
                 </figure>
@@ -135,7 +135,7 @@ export default function MainPage() {
             alt="El Paso cityscape"
             width={6000}
             height={4000}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 2.875rem), (max-width: 1279px) calc(50vw - 3.375rem), 36.625rem"
             className="h-56 w-full rounded-xl object-cover"
           />
           <div><h2 className="text-3xl font-bold sm:text-4xl">Closer to the places that make us curious.</h2><p className="mt-4 leading-7 text-copy-muted">Marlowby celebrates local character by introducing people to the makers, flavors, and culture that give every city its own story.</p></div>

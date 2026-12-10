@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PlanCheckoutButton from "@/components/PlanCheckoutButton";
+import UnsubscribeButton from "@/components/UnsubscribeButton";
 
 export const metadata: Metadata = {
   title: "Marlowby | Plans",
@@ -77,6 +78,16 @@ export default function Plans() {
               <PlanCheckoutButton plan={plan.name} price={plan.price} />
             </article>
           ))}
+        </section>
+
+        <section className="mt-10 flex flex-col gap-4 rounded-xl border border-rule bg-wash p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl font-bold">Already subscribed?</h2>
+            <p className="mt-2 text-sm leading-6 text-copy-muted">
+              Preview the unsubscribe flow. No subscription will be changed.
+            </p>
+          </div>
+          <UnsubscribeButton />
         </section>
 
         <section className="mt-16 grid gap-6 rounded-xl border border-rule bg-card p-6 sm:grid-cols-3 sm:p-8">

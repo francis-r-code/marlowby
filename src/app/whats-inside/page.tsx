@@ -65,7 +65,7 @@ export default function WhatsInside() {
                   src={item.image}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), 18vw"
+                  sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(21.25vw - 1.125rem), (max-width: 1279px) calc(21.25vw - 1.3125rem), 15.671875rem"
                   className="object-cover"
                 />
               </figure>
