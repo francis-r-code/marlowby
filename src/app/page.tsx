@@ -37,9 +37,9 @@ const plans = [
   ["Traveler", "$49", "For the curious who want more.", ["2 city boxes per month", "Limited-edition items", "Priority support"]],
 ] as const;
 const reviews = [
-  ["“Every box feels like a thoughtful little trip. I love finding makers I’d never have discovered otherwise.”", "Emily R.", "Austin box fan"],
-  ["“The local treats and stories make each delivery feel personal. Such a lovely idea.”", "Marcus T.", "Seattle box fan"],
-  ["“It’s a mini vacation at home. Now my list of places to visit is even longer.”", "Jasmine K.", "New Orleans box fan"],
+  ["“Marlowby has helped me experience so many different cultures at the comfort of my own home. Their curated selections really capture the essence of what each city is about.”", "Francis"],
+  ["“The local treats and stories make each delivery feel personal. Such a lovely idea.”", "Marcus T."],
+  ["“It’s a mini vacation at home. Now my list of places to visit is even longer.”", "Jasmine K."],
 ] as const;
 
 export default function MainPage() {
@@ -52,8 +52,8 @@ export default function MainPage() {
               Explore your city, <span className="text-terracotta">one box at a time.</span>
             </h1>
             <p className="mt-5 max-w-xl leading-7 text-copy-muted sm:text-lg">
-              Meet the makers, flavors, and stories that make each city feel like nowhere else.
-              A thoughtful little adventure, packed up for home.
+              Meet the makers, flavors, and stories that make each city unique.
+              An exciting adventure right in your home.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="#plans" className="rounded-lg bg-terracotta px-6 py-3 font-bold text-white hover:bg-terracotta-dark">
@@ -133,6 +133,7 @@ export default function MainPage() {
           <Image
             src="/Media/elpaso.webp"
             alt="El Paso cityscape"
+            loading="eager"
             width={6000}
             height={4000}
             sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), (max-width: 1023px) calc(50vw - 2.875rem), (max-width: 1279px) calc(50vw - 3.375rem), 36.625rem"
@@ -144,10 +145,10 @@ export default function MainPage() {
         <section className="py-10">
           <header className="mx-auto max-w-2xl text-center"><h2 className="text-3xl font-bold sm:text-4xl">A little joy in every box</h2></header>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {reviews.map(([quote, name, detail]) => (
+            {reviews.map(([quote, name]) => (
               <figure key={name} className="rounded-xl border border-rule bg-card p-6">
                 <blockquote className="leading-7 text-copy-muted">{quote}</blockquote>
-                <figcaption className="mt-5 border-t border-rule pt-4"><span className="block font-semibold">{name}</span><span className="mt-1 block text-sm text-copy-muted">{detail}</span></figcaption>
+                <figcaption className="mt-5 border-t border-rule pt-4"><span className="block font-semibold">{name}</span></figcaption>
               </figure>
             ))}
           </div>

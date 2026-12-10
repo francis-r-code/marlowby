@@ -33,19 +33,19 @@ export default function UnsubscribeButton() {
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <h2 id={`${id}-title`} className="text-2xl font-bold">
-              {submitted ? "Preview complete" : "Unsubscribe"}
+              {submitted ? "We're sorry to see you go!" : "Unsubscribe"}
             </h2>
             <button
               type="button"
               onClick={closeDialog}
-              className="rounded border border-rule px-3 py-2 text-sm font-semibold hover:bg-wash"
+              className="rounded bg-terracotta px-3 py-2 text-sm font-semibold text-white transition hover:bg-terracotta-dark"
             >
               Close
             </button>
           </div>
           <p id={`${id}-description`} className="mt-3 text-sm leading-6 text-copy-muted">
             {submitted
-              ? "Nothing was changed. This demo does not cancel subscriptions."
+              ? "Your subscription has been cancelled. Boxes already paid for but not yet shipped will still be delivered. Any eligible refund will be sent to your original payment method."
               : "Enter your email to preview the unsubscribe flow."}
           </p>
 
@@ -62,7 +62,7 @@ export default function UnsubscribeButton() {
               className="mt-5 space-y-4"
             >
               <p className="rounded-lg bg-wash p-4 text-sm leading-6">
-                Demo: nothing will be sent or saved, and your subscription will not be changed.
+                Demo: Nothing is sent or saved, and your subscription will not be changed.
               </p>
               <label className="block text-sm font-semibold">
                 Email

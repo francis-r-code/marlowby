@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Marlowby | How It Works",
@@ -30,18 +31,28 @@ const steps = [
   },
 ];
 
+const boxContents = [
+  { title: "Local snacks", image: "/Media/food.webp", alt: "Regional snacks" },
+  { title: "Artisan goods", image: "/Media/artisangoods.webp", alt: "Handmade artisan goods" },
+  { title: "City keepsakes", image: "/Media/keepsake.webp", alt: "A city keepsake" },
+  { title: "Culture guides", image: "/Media/culture.webp", alt: "A local culture guide" },
+] as const;
+
 export default function HowItWorks() {
   return (
     <div className="bg-paper text-ink">
       <div className="animate-fade-in mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10">
         <section
           aria-labelledby="how-it-works-title"
-          className="grid items-center gap-8 py-10 md:grid-cols-[1.1fr_0.9fr] md:py-16"
+          className="grid items-center gap-8 rounded-3xl border border-rule bg-[#f1e7dc] px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-[0.85fr_1.15fr] lg:px-10"
         >
           <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-terracotta">
+              A little taste of somewhere new
+            </p>
             <h1
               id="how-it-works-title"
-              className="text-4xl leading-tight font-bold tracking-tight sm:text-5xl"
+              className="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl"
             >
               A new city,
               <span className="block text-terracotta">one thoughtful box at a time.</span>
@@ -51,47 +62,43 @@ export default function HowItWorks() {
               that give each city its own character.
             </p>
           </div>
-
-          <div
-            role="img"
-            aria-label="Marlowby city box featuring local goods and city stories"
-            className="rounded-xl border border-rule bg-wash p-5 sm:p-7"
-          >
-            <div className="rounded-lg border border-dashed border-rule bg-card p-5 sm:p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-terracotta">
-                Inside a city box
-              </p>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {["Local flavor", "Made nearby", "City stories", "New favorites"].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded border border-rule bg-paper px-3 py-4 text-center text-sm font-semibold text-ink"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-3 rounded-2xl bg-paper/70 p-3 sm:gap-4 sm:p-4">
+            {boxContents.map((item) => (
+              <figure
+                key={item.title}
+                className="relative aspect-[4/3] overflow-hidden rounded-xl border border-rule bg-card shadow-sm"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 767px) 40vw, 22vw"
+                  className="object-cover"
+                />
+                <figcaption className="absolute inset-x-2 bottom-2 rounded-lg bg-paper/95 px-2 py-1.5 text-center text-xs font-semibold text-ink">
+                  {item.title}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
-        <section aria-labelledby="steps-title" className="py-10">
+        <section id="steps" aria-labelledby="steps-title" className="py-14">
           <div className="max-w-2xl">
             <h2 id="steps-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
               How it works
             </h2>
           </div>
-          <ol className="mt-7 grid gap-4 md:grid-cols-3">
+          <ol className="relative mt-8 grid gap-7 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-px before:bg-terracotta/40 md:grid-cols-3 md:gap-8 md:before:bottom-auto md:before:left-[16.666%] md:before:right-[16.666%] md:before:top-6 md:before:h-px md:before:w-auto">
             {steps.map((step) => (
-              <li
-                key={step.number}
-                className="rounded-xl border border-rule bg-card p-6"
-              >
-                <span className="flex size-10 items-center justify-center rounded-full bg-terracotta font-bold text-white">
+              <li key={step.number} className="relative flex gap-4 md:block">
+                <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full bg-terracotta font-bold text-white ring-4 ring-paper">
                   {step.number}
                 </span>
-                <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 leading-7 text-copy-muted">{step.text}</p>
+                <div className="pt-1 md:mt-5 md:pt-0">
+                  <h3 className="text-xl font-bold">{step.title}</h3>
+                  <p className="mt-2 leading-7 text-copy-muted">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>

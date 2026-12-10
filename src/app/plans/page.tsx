@@ -84,7 +84,7 @@ export default function Plans() {
           <div>
             <h2 className="text-xl font-bold">Already subscribed?</h2>
             <p className="mt-2 text-sm leading-6 text-copy-muted">
-              Preview the unsubscribe flow. No subscription will be changed.
+              Preview how unsubscribing works. No subscription will be changed.
             </p>
           </div>
           <UnsubscribeButton />

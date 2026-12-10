@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const editions = [
@@ -10,6 +11,10 @@ const editions = [
     story:
       "South Congress makers turn Texas fruit into bright preserves. Each batch tastes like summer.",
     coordinates: "30.2672° N · 97.7431° W",
+    photos: [
+      { src: "/Media/pricklypearjam.webp", alt: "Prickly pear jam" },
+      { src: "/Media/wildflowerhoney.webp", alt: "Wildflower honey" },
+    ],
   },
   {
     city: "Seattle",
@@ -18,6 +23,10 @@ const editions = [
     story:
       "Ballard makers pair coastal flavors with pantry staples. Each batch nods to the Northwest.",
     coordinates: "47.6062° N · 122.3321° W",
+    photos: [
+      { src: "/Media/smokedseasalt.webp", alt: "Smoked sea salt" },
+      { src: "/Media/berrypreserves.webp", alt: "Berry preserves" },
+    ],
   },
   {
     city: "New Orleans",
@@ -26,14 +35,22 @@ const editions = [
     story:
       "Tremé makers turn classic flavors into neighborhood treats. Each bite carries local pride.",
     coordinates: "29.9511° N · 90.0715° W",
+    photos: [
+      { src: "/Media/pralinepecans.webp", alt: "Praline pecans" },
+      { src: "/Media/chicorycoffee.webp", alt: "Chicory coffee" },
+    ],
   },
   {
-    city: "El Paso",
-    goods: "Chile seasoning + agave syrup",
-    neighborhood: "Segundo Barrio",
+    city: "Chicago",
+    goods: "Popcorn Mix + Chicago-Style Pizza Puffs",
+    neighborhood: "Pilsen",
     story:
-      "Segundo Barrio makers blend borderland ingredients into pantry finds. Each batch honors shared roots.",
-    coordinates: "31.7619° N · 106.4850° W",
+      "From neighborhood makers to bold local flavors, this box celebrates the creativity and character of the Windy City.",
+    coordinates: "41.8781° N · 87.6298° W",
+    photos: [
+      { src: "/Media/popcornmix.webp", alt: "Chicago popcorn mix" },
+      { src: "/Media/pizzapuff.webp", alt: "Chicago-style pizza puff" },
+    ],
   },
 ] as const;
 
@@ -56,9 +73,25 @@ export default function BoxExplorer() {
             <span className="absolute inset-x-2 top-2 rounded bg-paper/90 px-1 py-1 text-center text-[9px] font-bold tracking-wide text-ink sm:text-[10px]">
               01 · SMALL-BATCH GOODS
             </span>
-            <span className="absolute inset-2 flex items-center justify-center text-center text-xs text-ink/70">
-              Product photo placeholder
-            </span>
+            {edition.photos.length > 0 ? (
+              <div className="absolute inset-x-2 bottom-12 top-9 grid grid-cols-2 gap-1">
+                {edition.photos.map((photo) => (
+                  <div key={photo.src} className="relative min-w-0 overflow-hidden rounded">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 20vw, 8rem"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <span className="absolute inset-2 flex items-center justify-center text-center text-xs text-ink/70">
+                Product photo placeholder
+              </span>
+            )}
             <figcaption className="absolute inset-x-2 bottom-2 rounded bg-paper/95 px-2 py-2 text-center text-xs leading-4 font-semibold text-ink">
               {edition.goods}
             </figcaption>
@@ -79,7 +112,7 @@ export default function BoxExplorer() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded bg-paper px-2 py-3">
-          <span className="shrink-0 border border-ink px-1 py-1 text-[10px] font-bold tracking-[0.12em] text-ink">
+          <span className="shrink-0 rounded bg-terracotta px-1.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white">
             MARLOWBY
           </span>
           <div role="group" aria-label="Choose a city edition" className="flex flex-wrap gap-0.5">
@@ -90,10 +123,10 @@ export default function BoxExplorer() {
                 aria-pressed={edition.city === item.city}
                 aria-controls="box-edition-preview"
                 onClick={() => setEdition(item)}
-                className={`shrink-0 whitespace-nowrap rounded px-1.5 py-2 text-[10px] font-semibold transition-colors ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded px-1.5 py-2 text-[10px] font-semibold underline decoration-1 underline-offset-4 transition-colors ${
                   edition.city === item.city
-                    ? "bg-terracotta text-white"
-                    : "text-ink hover:bg-wash"
+                    ? "bg-terracotta text-white decoration-white"
+                    : "text-ink decoration-rule hover:bg-wash hover:text-terracotta hover:decoration-terracotta"
                 }`}
               >
                 {item.city}

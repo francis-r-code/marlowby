@@ -24,7 +24,7 @@ const atkinson = localFont({
     { path: "../../public/Fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-Regular.ttf", weight: "400" },
     { path: "../../public/Fonts/Atkinson_Hyperlegible/AtkinsonHyperlegible-Bold.ttf", weight: "700" },
   ],
-  display: "swap",
+  display: "optional",
 });
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

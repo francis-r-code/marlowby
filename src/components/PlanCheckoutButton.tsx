@@ -51,7 +51,7 @@ export default function PlanCheckoutButton({
             <button
               type="button"
               onClick={closeDialog}
-              className="rounded border border-rule px-3 py-2 text-sm font-semibold hover:bg-wash"
+              className="rounded bg-terracotta px-3 py-2 text-sm font-semibold text-white transition hover:bg-terracotta-dark"
             >
               Close
             </button>
@@ -85,7 +85,7 @@ export default function PlanCheckoutButton({
               className="mt-5 space-y-4"
             >
               <p className="rounded-lg bg-wash p-4 text-sm leading-6">
-                DEMO: No information is collected, sent,
+                Demo: No information is collected, sent,
                 or saved, and no charge will be made.
               </p>
               <label className="block text-sm font-semibold">

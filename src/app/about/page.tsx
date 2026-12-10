@@ -45,6 +45,7 @@ export default function About() {
           <Image
             src="/Media/paris.webp"
             alt="Paris cityscape"
+            loading="eager"
             width={6000}
             height={4000}
             sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), (max-width: 1023px) calc(45vw - 2.7rem), (max-width: 1279px) calc(45vw - 3.15rem), 32.875rem"
