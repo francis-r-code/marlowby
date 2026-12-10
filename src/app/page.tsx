@@ -38,8 +38,8 @@ const plans = [
 ] as const;
 const reviews = [
   ["“Marlowby has helped me experience so many different cultures at the comfort of my own home. Their curated selections really capture the essence of what each city is about.”", "Francis"],
-  ["“The local treats and stories make each delivery feel personal. Such a lovely idea.”", "Marcus T."],
-  ["“It’s a mini vacation at home. Now my list of places to visit is even longer.”", "Jasmine K."],
+  ["“Marlowby has helped me figure out where I belong the most. I strongly recommend to others curious to explore other places!”", "Miguel Solano"],
+  ["“It’s a mini vacation at home. Now my list of places to visit is even longer.”", "Ricardo Arroyo"],
 ] as const;
 
 export default function MainPage() {
