@@ -37,7 +37,7 @@ const plans = [
   ["Traveler", "$49", "For the curious who want more.", ["2 city boxes per month", "Limited-edition items", "Priority support"]],
 ] as const;
 const reviews = [
-  ["“Marlowby has helped me experience so many different cultures at the comfort of my own home. Their curated selections really capture the essence of what each city is about.”", "Francis"],
+  ["“Marlowby has helped me experience so many different cultures at the comfort of my own home. Their curated selections really capture the essence of what each city is about.”", "Francis Repato"],
   ["“Marlowby has helped me figure out where I belong the most. I strongly recommend to others curious to explore other places!”", "Miguel Solano"],
   ["“My experience with Marlowby has helped me with my journey to finding my true self. I heavily recommend this to others that are feeling adventurous!”", "Ricardo Arroyo"],
 ] as const;
