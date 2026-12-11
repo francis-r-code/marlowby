@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const menuItems = [
   { href: "/", label: "Home" },
@@ -46,7 +47,7 @@ export default function HamburgerMenu() {
         className="absolute left-0 top-[calc(100%+0.75rem)] m-0 w-72 list-none rounded-2xl border border-rule bg-card p-2 shadow-xl"
       >
         <li className="flex items-center gap-3 border-b border-rule px-3 py-3">
-          <span aria-hidden="true" className="flex size-9 items-center justify-center rounded border border-dashed border-terracotta text-[9px] font-bold uppercase tracking-wider text-terracotta">Logo</span>
+          <Image src="/Media/favicon.svg" alt="" width={36} height={36} className="size-9" />
           <span className="font-bold text-ink">Marlowby</span>
         </li>
         {menuItems.map(({ href, label }) => (
