@@ -41,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="m-0 flex min-h-screen flex-col bg-paper text-ink">
         <HamburgerMenu />
         <Navbar />
-        <main className="flex-1 [&_h1]:font-serif [&_h2]:font-serif [&_h3]:font-serif">
+        <main className="min-h-screen flex-1 [&_h1]:font-serif [&_h2]:font-serif [&_h3]:font-serif">
           {children}
         </main>
         <Footer />
