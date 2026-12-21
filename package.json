@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.23.0",
   "homepage": "https://www.marlowby.vercel.app/",
   "dependencies": {
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
